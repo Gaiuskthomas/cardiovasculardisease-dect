@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioRespire AI | Heart Sound Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">+</div>
+        <div><strong>CardioRespire</strong><span>AI SOUND LAB</span></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="analyzer"><span>⌁</span> Sound Analyzer</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Analysis History</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Frontend demo</strong><small>Model connection not configured</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CARDIOPULMONARY SOUND INTELLIGENCE</div>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="top-actions"><span class="privacy-pill">● Local preview</span><div class="avatar">CR</div></div>
+      </header>
+
+      <section id="dashboard-view" class="view">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span class="tag">RESEARCH WORKSPACE</span>
+            <h2>Listen closer.<br /><em>Understand better.</em></h2>
+            <p>Upload a heart sound recording to prepare it for your project's analysis pipeline.</p>
+            <button class="primary-btn" id="start-analysis">＋ Analyze a recording</button>
+          </div>
+          <div class="pulse-art" aria-hidden="true">
+            <div class="pulse-circle circle-one"></div><div class="pulse-circle circle-two"></div>
+            <svg viewBox="0 0 360 150" role="img" aria-label="Decorative sound waveform">
+              <path d="M0 76 L35 76 L48 65 L59 88 L73 76 L96 76 L110 30 L123 119 L137 54 L151 76 L182 76 L197 65 L210 86 L225 76 L246 76 L259 43 L271 108 L285 76 L310 76 L323 67 L336 82 L350 76 L360 76" />
+            </svg>
+            <span class="art-label">HEART AUDIO</span>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><h3>Workspace at a glance</h3><p>A simple interface for your sound-classification project.</p></div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon mint">♫</div><span class="stat-label">Supported input</span><strong>WAV audio</strong><small>Heart sounds</small></article>
+          <article class="stat-card"><div class="stat-icon lilac">⌁</div><span class="stat-label">Analysis workflow</span><strong>Upload → Review</strong><small>Prepare recordings for your model</small></article>
+          <article class="stat-card"><div class="stat-icon peach">◷</div><span class="stat-label">Session history</span><strong id="history-count">0 recordings</strong><small>Stored in this browser session</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel workflow-panel">
+            <div class="panel-title"><div><h3>Analysis workflow</h3><p>From a recording to a model result</p></div><span class="mini-badge">3 STEPS</span></div>
+            <div class="workflow-step"><div class="step-number">01</div><div><strong>Upload a sound</strong><p>Select a WAV recording from your dataset.</p></div><span class="step-check">✓</span></div>
+            <div class="workflow-step"><div class="step-number">02</div><div><strong>Review the audio</strong><p>Play the recording and inspect its waveform.</p></div><span class="step-check">✓</span></div>
+            <div class="workflow-step"><div class="step-number">03</div><div><strong>Run your trained model</strong><p>Connect the backend to display real predictions.</p></div><span class="step-pending">NEXT</span></div>
+          </article>
+          <article class="panel dataset-panel">
+            <div class="panel-title"><div><h3>Dataset overview</h3><p>Based on the HLS-CMDS descriptor</p></div><span class="dataset-mark">DATA</span></div>
+            <div class="dataset-number">535 <span>audio recordings</span></div>
+            <div class="bar-row"><span>Heart sounds</span><div class="bar"><i style="width:34%"></i></div><b>50</b></div>
+            <div class="bar-row"><span></span><div class="bar"><i style="width:34%"></i></div><b>50</b></div>
+            <div class="bar-row"><span>Mixed / source recordings</span><div class="bar"><i style="width:100%"></i></div><b>435</b></div>
+            <p class="dataset-note">The paper describes 535 WAV recordings with metadata CSV files. Confirm file counts and labels against the dataset you download.</p>
+          </article>
+        </div>
+        <div class="disclaimer"><span>ⓘ</span><p><strong>Research prototype only.</strong> This interface does not diagnose disease. Any prediction shown by this demo is illustrative until a trained model is connected and clinically validated.</p></div>
+      </section>
+
+      <section id="analyzer-view" class="view hidden">
+        <div class="intro-row"><div><h2>Sound Analyzer</h2><p>Upload a recording and inspect its audio before sending it to your model.</p></div><span class="step-pill">STEP 1 OF 2</span></div>
+        <div class="analyzer-grid">
+          <div class="panel upload-panel">
+            <div class="panel-title"><div><h3>Audio input</h3><p>Choose a recording to get started</p></div><span class="required">WAV preferred</span></div>
+            <label class="drop-zone" id="drop-zone" for="audio-file">
+              <input type="file" id="audio-file" accept=".wav,audio/wav,audio/*" />
+              <div class="upload-icon">↑</div><strong>Drop your audio file here</strong><span>or click to browse your device</span><small>Audio files · WAV recommended</small>
+            </label>
+            <div id="file-details" class="file-details hidden">
+              <div class="file-icon">♫</div><div class="file-info"><strong id="file-name">recording.wav</strong><span id="file-size">0 KB</span></div><button class="text-btn" id="remove-file">Remove</button>
+            </div>
+            <div class="form-row">
+              <label for="sound-type">Recording type</label>
+              <select id="sound-type"><option value="unknown">Not sure / mixed</option><option value="heart">Heart sound (HS)</option><option value="lung">Lung sound (LS)</option><option value="mixed">Mixed heart + lung</option></select>
+            </div>
+            <div class="form-row">
+              <label for="recording-location">Recording location <span>optional</span></label>
+              <select id="recording-location"><option value="">Not specified</option><option>Apex (A)</option><option>Right upper sternal border (RUSB)</option><option>Left upper sternal border (LUSB)</option><option>Left lower sternal border (LLSB)</option><option>Right costal margin (RC)</option><option>Left costal margin (LC)</option><option>Upper anterior lung zone</option><option>Middle anterior lung zone</option><option>Lower anterior lung zone</option></select>
+            </div>
+            <button class="primary-btn full-btn" id="prepare-btn" disabled>Prepare recording <span>→</span></button>
+            <p class="microcopy">Your selected file is previewed locally in this browser. It is not uploaded to a server by this demo.</p>
+          </div>
+          <div class="panel preview-panel">
+            <div class="panel-title"><div><h3>Audio preview</h3><p>Inspect the signal before analysis</p></div><span class="live-indicator"><i></i> PREVIEW</span></div>
+            <div id="empty-preview" class="empty-preview"><div class="sound-symbol">〰</div><strong>No recording selected</strong><p>Your waveform and playback controls will appear here.</p></div>
+            <div id="audio-preview" class="hidden">
+              <div class="wave-meta"><span>WAVEFORM</span><span id="duration-label">--:--</span></div>
+              <canvas id="waveform" height="180"></canvas>
+              <audio id="audio-player" controls></audio>
+              <div class="audio-facts"><div><span>FILE FORMAT</span><strong id="format-label">WAV / Audio</strong></div><div><span>FILE SIZE</span><strong id="size-label">—</strong></div></div>
+            </div>
+            <div class="preview-tip"><span>✳</span><p><strong>Next step</strong><br />After connecting your backend, this panel can display predicted sound classes and confidence scores.</p></div>
+          </div>
+        </div>
+        <div id="prepared-result" class="panel result-panel hidden">
+          <div class="result-symbol">✓</div><div><span class="eyebrow">RECORDING READY</span><h3>Audio prepared successfully</h3><p id="prepared-summary">Your recording is ready for model integration.</p></div>
+          <span class="result-status">Awaiting model</span>
+        </div>
+        <div class="disclaimer"><span>ⓘ</span><p><strong>Important:</strong> Audio labels and model predictions are not generated by this frontend. Connect your trained audio-classification API to obtain real results. This tool is not for medical diagnosis.</p></div>
+      </section>
+
+      <section id="history-view" class="view hidden">
+        <div class="intro-row"><div><h2>Analysis History</h2><p>Files prepared during this browser session.</p></div><button class="secondary-btn" id="clear-history">Clear history</button></div>
+        <div class="panel history-panel"><div id="history-empty" class="empty-history"><div class="sound-symbol">◷</div><strong>No recordings yet</strong><p>Prepare an audio file in Sound Analyzer and it will appear here.</p><button class="primary-btn" id="history-analyze">Analyze a recording</button></div><div id="history-table-wrap" class="hidden"><table><thead><tr><th>Recording</th><th>Type</th><th>Location</th><th>Status</th></tr></thead><tbody id="history-table"></tbody></table></div></div>
+      </section>
+
+      <footer><span>CardioRespire AI · Student research prototype</span><span>Not a medical device · Not for diagnosis</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
