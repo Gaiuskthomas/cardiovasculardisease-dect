@@ -1,0 +1,1 @@
+After training, copy best_physionet_cnn.keras into this folder.
